@@ -24,7 +24,7 @@ from a wallet you configure, and the free tools work without one.
 | Tax reform | `tributos_ncm`, `tributos_busca`, `tributos_calendario` | IBS/CBS treatment by NCM code, reduced and zero rates, the transition calendar |
 | Deforestation (EUDR) | `desmatamento_municipio`, `desmatamento_fornecedor`, `desmatamento_ranking` | INPE DETER alerts by municipality, exposure of a supplier, rankings |
 | Causal chains | `cadeia_causal` | An upstream indicator with its lead time, the current state and a reading |
-| Bundle | `brasil_pacote` | The 13 endpoints that need no parameter, in one call |
+| Bundle | `brasil_pacote` | 13 endpoints that need no parameter, in one call (the causal chains and fund equity flows are sold separately) |
 | Free samples | `*_obter_amostra` (one per family) | The response format of each family, without payment |
 | Trust check (free) | `trust_check` | The public rating of the [Agent Economy Report](https://agenteconomy.report) for an x402 service, before you pay |
 

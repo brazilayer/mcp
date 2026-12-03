@@ -2,8 +2,8 @@
   "manifest_version": "0.2",
   "name": "brazilayer-mcp",
   "display_name": "Brazilayer: Brazilian Public Data",
-  "version": "0.17.0",
-  "description": "Brazilian company registry (CNPJ) and official sanctions screening for AI agents, paid per call in USDC via the x402 protocol. No signup, no API keys.",
+  "version": "0.17.1",
+  "description": "Brazilian company registry (CNPJ), sanctions, funds and market data for AI agents, paid per call in USDC via the x402 protocol. No signup, no API keys.",
   "author": {
     "name": "Brazilayer",
     "email": "contato@brazilayer.com",
@@ -31,8 +31,8 @@
   "user_config": {
     "private_key": {
       "type": "string",
-      "title": "Wallet private key (0x…)",
-      "description": "Private key of the wallet that pays for calls (USDC on Base). Use a dedicated wallet with a small budget. Leave empty to use only the free sample tools.",
+      "title": "Wallet private key",
+      "description": "0x… key of the wallet that pays for calls (USDC on Base). Use a dedicated wallet with a small balance; leave it empty to use only the free tools.",
       "sensitive": true,
       "required": false
     }
