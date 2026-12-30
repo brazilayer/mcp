@@ -3,7 +3,7 @@
   "name": "io.github.brazilayer/mcp",
   "title": "Brazilayer: Brazilian Public Data",
   "description": "Brazilian company registry (CNPJ), sanctions, funds & market data for AI agents, paid via x402.",
-  "version": "0.17.1",
+  "version": "0.17.2",
   "repository": {
     "url": "https://github.com/brazilayer/mcp",
     "source": "github"
@@ -12,8 +12,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/brazilayer/mcp/releases/download/v0.17.1/brazilayer-mcp.mcpb",
-      "fileSha256": "7d684339260e9d7ced96ce1a35d06e6d2dedad78a6229267e8911cf0c8c5ce40",
+      "identifier": "https://github.com/brazilayer/mcp/releases/download/v0.17.2/brazilayer-mcp.mcpb",
+      "fileSha256": "785ec9570d8ce6f46d226e0234f05532ea526c1dc27efdf2fa3dec4c423abcff",
       "transport": {
         "type": "stdio"
       },

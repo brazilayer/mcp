@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "brazilayer-mcp",
   "display_name": "Brazilayer: Brazilian Public Data",
-  "version": "0.17.1",
+  "version": "0.17.2",
   "description": "Brazilian company registry (CNPJ), sanctions, funds and market data for AI agents, paid per call in USDC via the x402 protocol. No signup, no API keys.",
   "author": {
     "name": "Brazilayer",
