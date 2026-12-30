@@ -1,0 +1,46 @@
+# Publishes server.json to the MCP Registry (io.github.brazilayer/mcp).
+#
+# Started by hand or by the release script, after the .mcpb of the version is attached to its
+# GitHub release. Authentication is GitHub OIDC: no token is stored in this repository.
+# The publisher is pinned to a release and checked against its sha256 before it runs. To move to
+# a newer release, change the two values together.
+name: publish-registry
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: publish-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+      MCP_PUBLISHER_SHA256: a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc
+    steps:
+      - name: Fetch the server.json of this commit
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --output server.json \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/server.json"
+          grep '"version"' server.json
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --output publisher.tar.gz \
+            "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${MCP_PUBLISHER_SHA256}  publisher.tar.gz" | sha256sum --check --quiet
+          tar xzf publisher.tar.gz mcp-publisher
+
+      - name: Authenticate to the MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish
+        run: ./mcp-publisher publish
